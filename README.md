@@ -20,6 +20,14 @@ s.nfev, len(s.t)
 max(abs(jacobi_centered(s, settings)))
 calculation time
 
+01/12/26
+
+to do list :
+ - find minimum speed (before too chaotic results) depending on m1, m2, d, pos_y
+ - find max speed (before velocity gained is too small) depending on m1, m2, d, and pos_y
+ - find arrival phase for max velocity
+ - find escape angle at max velocity
+
 ============
 
 RK23, 0.001

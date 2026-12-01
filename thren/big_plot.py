@@ -4,6 +4,12 @@ Big plot
 
 Plotting of important values
 
+every p is
+ - x value
+ - y value
+ - label
+can repeat for multiple plots
+
 '''
 import matplotlib.pyplot as plt
 import numpy as np
@@ -19,7 +25,7 @@ def regularly_spaced(arr, n_of_elements):
     return out
 
 
-def _magic_plotting(fig, axes, plots, scatter, save, extra_is_spaced=False):
+def magic_plotting(fig, axes, plots, scatter, save=False, extra_is_spaced=False, color=None, size=1):
     n = len(axes)
     for i in range(n):
         if plots[i] != []:
@@ -27,9 +33,20 @@ def _magic_plotting(fig, axes, plots, scatter, save, extra_is_spaced=False):
                 if extra_is_spaced:
                     if j == 0:
                         if scatter:
-                            axes[i].scatter(plots[i][3*j], plots[i][3*j + 1], label=plots[i][3*j + 2], s=1)
+                            axes[i].scatter(
+                                plots[i][3 * j],
+                                plots[i][3 * j + 1],
+                                label=plots[i][3 * j + 2],
+                                s=size,
+                                c=color
+                            )
                         else:
-                            axes[i].plot(plots[i][3*j], plots[i][3*j + 1], label=plots[i][3*j + 2])
+                            axes[i].plot(
+                                plots[i][3 * j],
+                                plots[i][3 * j + 1],
+                                label=plots[i][3 * j + 2],
+                                c=color
+                            )
                     else:
                         axes[i].scatter(
                             regularly_spaced(plots[i][3*j], 8),
@@ -73,23 +90,20 @@ def _magic_plotting(fig, axes, plots, scatter, save, extra_is_spaced=False):
         fig.savefig("big_plot.png")
 
 
-def take_five(p1=[], p2=[], p3=[], p4=[], p5=[], scatter=False, save=False):
-
+def one_more_time(p1=[], scatter=False, save=False):
+    '''
+    Daft Punk
+    '''
     fig = plt.figure(figsize=(9, 9))
-    ax1 = plt.subplot2grid((5, 5), (0, 0), colspan=5)
-    ax2 = plt.subplot2grid((5, 5), (1, 0), colspan=5)
-    ax3 = plt.subplot2grid((5, 5), (2, 2), rowspan=3, colspan=3)
-    ax4 = plt.subplot2grid((5, 5), (2, 0), rowspan=2, colspan=2)
-    ax5 = plt.subplot2grid((5, 5), (4, 0), colspan=2)
+    ax = plt.subplot()
 
-    axes = [ax1, ax2, ax3, ax4, ax5]
-    plots = [p1, p2, p3, p4, p5]
-
-    _magic_plotting(fig, axes, plots, scatter, save, extra_is_spaced=True)
+    magic_plotting(fig, [ax], [p1], scatter, save=save, extra_is_spaced=True)
 
 
 def three_little_birds(p1=[], p2=[], p3=[], x_label=None, scatter=False, save=False):
-
+    '''
+    Bob Marley and The Wailers
+    '''
     fig = plt.figure(figsize=(9, 9))
     ax1 = plt.subplot2grid((3, 1), (0, 0), colspan=3)
     ax2 = plt.subplot2grid((3, 1), (1, 0), colspan=3)
@@ -101,4 +115,37 @@ def three_little_birds(p1=[], p2=[], p3=[], x_label=None, scatter=False, save=Fa
     if x_label != None:
         plt.xlabel(x_label)
 
-    _magic_plotting(fig, axes, plots, scatter, save)
+    magic_plotting(fig, axes, plots, scatter, save=save)
+
+
+def fourth_of_july(p1=[], p2=[], p3=[], p4=[], scatter=False, save=False):
+    '''
+    Sufjan Stevens
+    '''
+    fig = plt.figure(figsize=(9, 9))
+    ax1 = plt.subplot2grid((2, 2), (0, 0))
+    ax2 = plt.subplot2grid((2, 2), (0, 1))
+    ax3 = plt.subplot2grid((2, 2), (1, 0))
+    ax4 = plt.subplot2grid((2, 2), (1, 1))
+
+    axes = [ax1, ax2, ax3, ax4]
+    plots = [p1, p2, p3, p4]
+
+    magic_plotting(fig, axes, plots, scatter, save=save, extra_is_spaced=True)
+
+
+def take_five(p1=[], p2=[], p3=[], p4=[], p5=[], scatter=False, save=False):
+    '''
+    The Dave Brubeck Quartet
+    '''
+    fig = plt.figure(figsize=(9, 9))
+    ax1 = plt.subplot2grid((5, 5), (0, 0), colspan=5)
+    ax2 = plt.subplot2grid((5, 5), (1, 0), colspan=5)
+    ax3 = plt.subplot2grid((5, 5), (2, 2), rowspan=3, colspan=3)
+    ax4 = plt.subplot2grid((5, 5), (2, 0), rowspan=2, colspan=2)
+    ax5 = plt.subplot2grid((5, 5), (4, 0), colspan=2)
+
+    axes = [ax1, ax2, ax3, ax4, ax5]
+    plots = [p1, p2, p3, p4, p5]
+
+    magic_plotting(fig, axes, plots, scatter, save=save, extra_is_spaced=True)
